@@ -4,108 +4,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArchToolkit — Tools for Designers</title>
+<title>ArchToolkit — A toolkit for architecture minds</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
 :root {
-  --paper: #f6f4f0;
+  --bg: #f6f4f0;
+  --paper: #fffefa;
   --ink: #292c28;
-  --sage: #a5ad96;
+  --sage: #89947d;
   --muted: #77796f;
-  --line: #deddd5;
+  --line: #e3e0d8;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: Arial, sans-serif;
+  font-family: 'DM Sans', sans-serif;
 }
 header {
-  padding: 24px 8%;
+  height: 76px;
+  padding: 0 8%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
-.logo { font-size: 23px; font-weight: bold; }
-.logo span { color: #829078; }
-header small { color: var(--muted); }
-main { max-width: 1050px; margin: auto; padding: 75px 25px; }
+.logo { font-size: 23px; font-weight: 700; letter-spacing: -1px; }
+.logo span { color: var(--sage); }
+nav { display: flex; gap: 28px; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+nav a:hover { color: var(--sage); }
+.hero {
+  padding: 105px 10% 95px;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .eyebrow {
+  color: var(--sage);
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #829078;
-  font-size: 12px;
 }
-h1 { font-size: clamp(38px, 7vw, 66px); margin: 18px 0; }
-.intro { color: var(--muted); line-height: 1.7; max-width: 570px; }
-.section-title { margin-top: 65px; font-size: 25px; }
-.calculator {
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+h1 em { color: var(--sage); }
+.hero p {
+  max-width: 490px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.hero-btn {
+  display: inline-block;
   margin-top: 25px;
-  padding: 35px;
-  background: #fffefa;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  max-width: 650px;
+  padding: 15px 25px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  width: fit-content;
+  font-size: 13px;
+  border-radius: 3px;
 }
-label { display: block; margin: 20px 0 8px; font-size: 14px; }
+.hero-btn:hover { background: var(--sage); }
+.section {
+  padding: 65px 10%;
+  border-top: 1px solid var(--line);
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+}
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+.section-heading p { color: var(--muted); font-size: 13px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.card {
+  background: var(--paper);
+  padding: 27px;
+  border: 1px solid var(--line);
+  min-height: 190px;
+  transition: transform .2s, border-color .2s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--sage); }
+.number { color: var(--sage); font-size: 12px; letter-spacing: 2px; }
+.card h3 { font-size: 18px; margin: 24px 0 10px; }
+.card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.calculator {
+  max-width: 680px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 32px;
+  margin-top: 25px;
+}
+label { display: block; margin: 20px 0 8px; font-size: 13px; }
 input {
   width: 100%;
   padding: 14px;
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--paper);
-  font-size: 16px;
+  font: inherit;
+  border-radius: 3px;
 }
 button {
   margin-top: 25px;
   padding: 14px 24px;
-  border: 0;
-  border-radius: 6px;
-  background: #829078;
+  background: var(--sage);
   color: white;
-  font-size: 15px;
+  border: none;
   cursor: pointer;
+  font: inherit;
+  font-size: 13px;
 }
-button:hover { background: #68765f; }
+button:hover { background: var(--ink); }
 .results {
   display: none;
-  margin-top: 25px;
+  margin-top: 22px;
   padding: 20px;
   background: #eef0e9;
-  border-radius: 8px;
   line-height: 2;
+  font-size: 14px;
+}
+.about {
+  background: #eaece5;
+  padding: 65px 10%;
+}
+.about p {
+  max-width: 620px;
+  color: #656b60;
+  line-height: 1.9;
+  font-size: 14px;
 }
 footer {
-  margin-top: 90px;
-  padding: 25px 8%;
-  border-top: 1px solid var(--line);
+  padding: 30px 10%;
+  display: flex;
+  justify-content: space-between;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+}
+@media(max-width:700px) {
+  header { padding: 0 6%; }
+  nav { gap: 12px; }
+  nav a { font-size: 11px; }
+  .hero { padding: 75px 7%; }
+  .section { padding: 50px 7%; }
+  .grid { grid-template-columns: 1fr; }
+  .section-heading { display: block; }
+  .about { padding: 50px 7%; }
+  footer { padding: 25px 7%; gap: 15px; flex-wrap: wrap; }
 }
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">Arch<span>Toolkit.</span></div>
-  <small>Made for architecture minds.</small>
+  <nav>
+    <a href="#tools">Tools</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
-<main>
-  <p class="eyebrow">The architecture student toolkit</p>
-  <h1>Design smarter.<br>Make things simpler.</h1>
-  <p class="intro">
-    A growing collection of simple, practical tools for
-    architecture students and designers. From area calculations
-    to presentation planning, everything in one place.
+<section class="hero">
+  <div class="eyebrow">A toolkit for architecture minds</div>
+  <h1>Think. Design.<br><em>Build better.</em></h1>
+  <p>
+    Thoughtfully designed digital tools to make architectural
+    work simpler. From calculations to creative planning,
+    everything you need in one growing toolkit.
+  </p>
+  <a class="hero-btn" href="#tools">Explore the toolkit ↗</a>
+</section>
+
+<section class="section" id="tools">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">01 / The collection</div>
+      <h2>Tools for your workflow.</h2>
+    </div>
+    <p>Made for the design community.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="number">01 — CALCULATE</div>
+      <h3>Area Calculator</h3>
+      <p>Work out plot area, built-up area, FSI and ground coverage.</p>
+    </div>
+    <div class="card">
+      <div class="number">02 — ANALYSE</div>
+      <h3>Site Analysis</h3>
+      <p>Organise site observations, climate, access and surroundings.</p>
+    </div>
+    <div class="card">
+      <div class="number">03 — PLAN</div>
+      <h3>Board Planner</h3>
+      <p>Plan your A1, A2 and A3 architectural presentation sheets.</p>
+    </div>
+    <div class="card">
+      <div class="number">04 — EXPLORE</div>
+      <h3>Material Library</h3>
+      <p>Discover finishes, textures and material combinations.</p>
+    </div>
+    <div class="card">
+      <div class="number">05 — ORGANISE</div>
+      <h3>Student Resources</h3>
+      <p>Useful checklists and guides for architecture students.</p>
+    </div>
+    <div class="card">
+      <div class="number">06 — MORE SOON</div>
+      <h3>Growing Toolkit</h3>
+      <p>More practical tools and resources are on the way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calculator">
+  <div class="eyebrow">02 / First working tool</div>
+  <h2>Area Calculator.</h2>
+  <p style="color:#77796f;font-size:14px">
+    Enter your project details to calculate basic area metrics.
   </p>
 
-  <h2 class="section-title">01 / Area Calculator</h2>
-  <p class="intro">Calculate your plot area, built-up area and FAR/FSI.</p>
-
   <div class="calculator">
-    <h3>Plot & Building Details</h3>
-
     <label for="plot">Plot area (sq. m)</label>
     <input id="plot" type="number" min="0" placeholder="e.g. 1000">
 
@@ -115,13 +261,26 @@ footer {
     <label for="floors">Number of floors</label>
     <input id="floors" type="number" min="1" step="1" placeholder="e.g. 3">
 
-    <button onclick="calculate()">Calculate areas</button>
-
+    <button onclick="calculate()">Calculate areas ↗</button>
     <div class="results" id="results" aria-live="polite"></div>
   </div>
-</main>
+</section>
 
-<footer>© 2026 ArchToolkit · Built for the design community.</footer>
+<section class="about" id="about">
+  <div class="eyebrow">03 / Our purpose</div>
+  <h2>Designed for designers.</h2>
+  <p>
+    ArchToolkit is an independent open-source project created
+    to make everyday architectural tasks easier and more
+    accessible. Built with curiosity, for students and designers
+    who love making things.
+  </p>
+</section>
+
+<footer>
+  <div>© 2026 ArchToolkit</div>
+  <div>Made for architecture minds. ♡</div>
+</footer>
 
 <script>
 function calculate() {
@@ -139,17 +298,18 @@ function calculate() {
   }
 
   const fsi = built / plot;
-  const coverage = (built / floors) / plot * 100;
+  const floorArea = built / floors;
+  const coverage = floorArea / plot * 100;
 
   results.style.display = "block";
   results.innerHTML = `
-    <strong>Your Results</strong><br>
-    Plot Area: ${plot.toFixed(2)} sq. m<br>
-    Total Built-up Area: ${built.toFixed(2)} sq. m<br>
-    Average Floor Area: ${(built / floors).toFixed(2)} sq. m<br>
+    <strong>Your results</strong><br>
+    Plot area: ${plot.toFixed(2)} sq. m<br>
+    Total built-up area: ${built.toFixed(2)} sq. m<br>
+    Average floor area: ${floorArea.toFixed(2)} sq. m<br>
     FAR / FSI: ${fsi.toFixed(2)}<br>
-    Estimated Ground Coverage: ${coverage.toFixed(2)}%
-    <br><small>Assumes equal floor areas. Check local regulations for statutory calculations.</small>
+    Estimated ground coverage: ${coverage.toFixed(2)}%
+    <br><small>Assumes equal floor areas. Verify statutory calculations against local regulations.</small>
   `;
 }
 </script>
